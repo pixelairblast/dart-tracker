@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Personal darts training session tracker">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Dart Tracker</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">D</div>
+    <div><h1>Dart Tracker</h1><p>Personal practice log</p></div>
+    <button id="signoutBtn" class="quiet hidden">Sign out</button>
+  </header>
+
+  <main>
+    <section id="authView" class="panel auth-panel">
+      <h2>Your training account</h2>
+      <p class="muted">Sign in to save sessions securely to your Supabase database.</p>
+      <label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
+      <div class="button-row">
+        <button id="loginBtn" class="primary">Sign in</button>
+        <button id="signupBtn" class="secondary">Create account</button>
+      </div>
+      <p id="authMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="appView" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="practice">Practice</button>
+        <button class="tab" data-tab="history">History</button>
+      </nav>
+
+      <section id="practiceTab">
+        <div id="setupPanel" class="panel">
+          <div class="section-heading"><div><h2>New session</h2><p class="muted">Choose a session length and optional target.</p></div></div>
+          <label>Session name<input id="sessionName" value="Practice session" maxlength="80"></label>
+          <div class="two-col">
+            <label>Number of darts<input id="plannedDarts" type="number" min="1" max="300" value="30"></label>
+            <label>Intended target <select id="intendedTarget"><option value="">No target / free practice</option></select></label>
+          </div>
+          <button id="startSessionBtn" class="primary full">Start session</button>
+        </div>
+
+        <div id="activePanel" class="panel hidden">
+          <div class="section-heading">
+            <div><h2 id="activeSessionTitle">Practice session</h2><p id="progressText" class="muted">0 / 30 darts recorded</p></div>
+            <span id="sessionStatus" class="status">In progress</span>
+          </div>
+          <div class="progress"><div id="progressBar"></div></div>
+          <div class="stat-row">
+            <div class="stat"><span>Score</span><strong id="sessionScore">0</strong></div>
+            <div class="stat"><span>Per dart</span><strong id="perDart">0.0</strong></div>
+            <div class="stat"><span>3-dart avg.</span><strong id="threeDart">0.0</strong></div>
+          </div>
+          <div class="input-switch">
+            <button id="boardModeBtn" class="selected">Tap board</button>
+            <button id="manualModeBtn">Manual entry</button>
+          </div>
+          <div id="boardMode">
+            <p class="instruction">Tap where the dart landed. Tap outside the double ring to record a miss.</p>
+            <div class="board-wrap"><svg id="dartboard" viewBox="0 0 1000 1000" role="img" aria-label="Interactive dartboard"></svg></div>
+          </div>
+          <div id="manualMode" class="hidden">
+            <div class="manual-grid">
+              <label>Segment<select id="manualSegment"></select></label>
+              <label>Scoring bed<select id="manualRing">
+                <option value="single_inner">Inner single</option>
+                <option value="single_outer">Outer single</option>
+                <option value="double">Double</option>
+                <option value="treble">Treble</option>
+                <option value="outer_bull">Outer bull (25)</option>
+                <option value="bullseye">Bullseye (50)</option>
+                <option value="miss">Miss (0)</option>
+              </select></label>
+            </div>
+            <button id="manualSaveBtn" class="primary full">Record throw</button>
+          </div>
+          <div class="last-throw">
+            <div><span class="muted small">Last throw</span><strong id="lastThrow">Not recorded yet</strong></div>
+            <button id="undoBtn" class="secondary" disabled>Undo</button>
+          </div>
+          <div class="button-row">
+            <button id="finishBtn" class="primary">Finish session</button>
+            <button id="cancelBtn" class="danger-outline">Cancel session</button>
+          </div>
+          <p id="practiceMessage" class="message" role="status"></p>
+        </div>
+      </section>
+
+      <section id="historyTab" class="hidden">
+        <div class="panel">
+          <div class="section-heading"><div><h2>Session history</h2><p class="muted">Your saved practice sessions.</p></div><button id="refreshHistoryBtn" class="secondary">Refresh</button></div>
+          <div id="historyList" class="history-list"><p class="muted">Loading sessions…</p></div>
+        </div>
+        <div id="detailPanel" class="panel hidden">
+          <div class="section-heading"><div><h2 id="detailTitle">Session results</h2><p id="detailMeta" class="muted"></p></div><button id="closeDetailBtn" class="quiet">Close</button></div>
+          <div id="detailStats" class="stat-row"></div>
+          <div class="board-wrap result-board-wrap"><svg id="resultBoard" viewBox="0 0 1000 1000" aria-label="Dart landing distribution"></svg></div>
+          <div id="distributionText" class="distribution"></div>
+          <div class="button-row">
+            <button id="copyReportBtn" class="primary">Copy text report</button>
+            <button id="csvBtn" class="secondary">Download CSV</button>
+          </div>
+          <p id="exportMessage" class="message" role="status"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer> DART TRACKER · Personal practice data </footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
